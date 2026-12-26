@@ -2701,27 +2701,78 @@ body { background: var(--wc-wash), #fbeeea; }
   .wp16 { width: 33vw; right: -3%; bottom: 24px; rotate: -6deg; }
 }
 
-/* ─── Program Flow: photo banner (.dress-hero), then the day as a plain list — time, thin line, moment ─── */
+/* ─── Program Flow: photo banner (.dress-hero), then a centre-line timeline — drawing · dot · words, swapping sides ─── */
+.prog { overflow-x: clip; }
 .prog .dress-hero { padding-bottom: 14px; }
-.prog-body { padding-top: 16px; text-align: center; }
+.prog-body { padding-top: 26px; text-align: center; }
 .prog .dress-hero .title { font-size: clamp(1.5rem, 6.7vw, 3rem); line-height: 1.15; max-width: 12em; margin-inline: auto; text-wrap: balance; }
-.prog-label { font-family: var(--font-display); font-size: clamp(1.7rem, 7.4vw, 2.6rem); line-height: 1.2; letter-spacing: .2em; margin-right: -.2em; text-transform: uppercase; color: var(--brown); }
-.prog-sub { margin-top: 8px; font-family: var(--font-script); font-weight: 400; font-size: clamp(2.3rem, 9vw, 3.1rem); line-height: 1.2; color: var(--olive-dark); }
-.prog-intro { max-width: 430px; margin: 12px auto 0; font-style: italic; font-size: 1.05rem; line-height: 1.7; color: var(--ink-soft); text-wrap: balance; }
-.prog-list { list-style: none; width: min(100%, 580px); margin: clamp(34px, 6vw, 52px) auto 0; padding: 0; text-align: left; }
-.prog-list li { display: grid; grid-template-columns: 5.6rem 1fr; }
-.prog-time { padding: 1px 18px 0 0; text-align: right; font-family: var(--font-display); font-style: italic; font-size: 1.05rem; line-height: 1.7rem; white-space: nowrap; color: #a8626f; }
-.prog-what { position: relative; padding: 0 0 30px 24px; border-left: 1px solid rgba(168, 98, 111, .4); }
-.prog-list li:last-child .prog-what { padding-bottom: 0; border-left-color: transparent; }
-.prog-what::before { content: ""; position: absolute; left: -4.5px; top: .62rem; width: 8px; height: 8px; border-radius: 50%; background: #b26f7d; }
-.prog-what h4 { font-family: var(--font-display); font-weight: 400; font-size: 1.32rem; line-height: 1.7rem; color: var(--brown); }
-.prog-what p { margin-top: 3px; font-size: 1rem; line-height: 1.45; color: var(--ink-soft); }
-.prog-what .prog-note { font-style: italic; }
+.prog-orn { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 20px; }
+.prog-orn::before, .prog-orn::after { content: ""; width: 46px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+.prog-orn::after { transform: scaleX(-1); }
+.prog-orn i { width: 8px; height: 8px; rotate: 45deg; background: #b26f7d; }
+.prog-label { font-family: var(--font-display); font-size: clamp(2.35rem, 10.8vw, 3.8rem); line-height: 1; letter-spacing: .04em; margin-right: -.04em; text-transform: uppercase; color: var(--brown); }
+.prog-sub { margin-top: .06em; font-family: var(--font-script); font-weight: 400; font-size: clamp(2.1rem, 9vw, 3.1rem); line-height: 1.1; color: var(--olive-dark); }
+.prog-intro { max-width: 430px; margin: 16px auto 0; font-style: italic; font-size: .96rem; line-height: 1.6; color: var(--ink-soft); text-wrap: balance; }
+.prog-rule { width: 72px; height: 1px; margin: 24px auto 0; background: linear-gradient(90deg, transparent, var(--gold), var(--lavender), transparent); }
+
+.prog-list { --gap: 64px; position: relative; list-style: none; width: min(100%, 760px); margin: clamp(30px, 6vw, 48px) auto 0; padding: 20px 0; }
+/* the line: a faint thread, and over it the lit part, which grows to where the light is */
+.prog-list::before, .prog-list::after { content: ""; position: absolute; top: 0; left: 50%; height: 100%; }
+.prog-list::before { width: 1px; margin-left: -.5px; background: linear-gradient(180deg, transparent, rgba(168, 98, 111, .42) 40px, rgba(168, 98, 111, .42) calc(100% - 40px), transparent); }
+.prog-list::after {
+  width: 3px; margin-left: -1.5px; border-radius: 3px; transform-origin: top; transform: scaleY(var(--lit, 1));
+  background: linear-gradient(180deg, transparent, #c98c96 40px, #b26f7d); box-shadow: 0 0 10px rgba(201, 120, 136, .55);
+}
+.prog-row { position: relative; display: grid; grid-template-columns: 1fr var(--gap) 1fr; align-items: center; min-height: 134px; padding: 14px 0; }
+.prog-row > * { grid-row: 1; }
+.prog-art {
+  --from: -34px; grid-column: 1; justify-self: end; width: min(100%, 98px); height: 88px; background: var(--brown);
+  -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat;
+}
+.prog-what { --from: 34px; grid-column: 3; text-align: left; }
+.prog-row:nth-child(even) .prog-art { --from: 34px; grid-column: 3; justify-self: start; }
+.prog-row:nth-child(even) .prog-what { --from: -34px; grid-column: 1; text-align: right; }
+/* the dot, with a short arm to each side ending in a bead */
+.prog-node { position: relative; z-index: 1; grid-column: 2; height: 16px; }
+.prog-node::before {
+  content: ""; position: absolute; inset: 0 8px;
+  background:
+    radial-gradient(circle at 3.5px 50%, #b26f7d 3px, transparent 3.6px),
+    radial-gradient(circle at calc(100% - 3.5px) 50%, #b26f7d 3px, transparent 3.6px),
+    linear-gradient(#c98c96, #c98c96) center / 100% 1px no-repeat;
+}
+.prog-node::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%;
+  background: #b26f7d; border: 3px solid #fffaf7; box-shadow: 0 0 0 1px #c98c96, 0 0 14px 3px rgba(201, 120, 136, .6);
+}
+.prog-what p { margin-top: 5px; font-style: italic; font-size: .92rem; line-height: 1.35; color: var(--ink-soft); text-wrap: balance; }
+.prog-what .prog-time { margin: 0 0 4px; font-family: var(--font-display); font-style: normal; font-size: .82rem; letter-spacing: .16em; white-space: nowrap; color: var(--olive-dark); }
+.prog-row:nth-child(even) .prog-time { margin-right: -.16em; }
+.prog-what h4 { font-family: var(--font-display); font-weight: 400; font-size: 1.22rem; line-height: 1.2; color: var(--brown); text-wrap: balance; }
+.prog-what .prog-note { font-size: .87rem; }
+
+/* scroll animation (.anim is set by ProgramFlow.tsx; without it everything just shows) */
+.anim .prog-art, .anim .prog-what { opacity: 0; transform: translateX(var(--from)); transition: opacity .9s var(--ease), transform 1.1s var(--ease); }
+.anim .prog-what { transition-delay: .12s; }
+.anim .in > .prog-art, .anim .in > .prog-what { opacity: 1; transform: none; }
+.anim .prog-node::before { transform: scaleX(0); transition: transform .8s var(--ease) .1s; }
+.anim .in > .prog-node::before { transform: none; }
+.anim .prog-node::after { transition: background .4s, box-shadow .5s, scale .5s var(--ease); }
+.anim .prog-row:not(.on) .prog-node::after { background: #ecd3d7; box-shadow: 0 0 0 1px #c98c96; scale: .8; }
+/* the travelling light */
+.prog-orb {
+  position: absolute; z-index: 2; left: 50%; top: 0; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; opacity: 0;
+  background: #fffaf7; box-shadow: 0 0 0 2px #c98c96, 0 0 16px 6px rgba(214, 120, 140, .65); transform: translateY(var(--light, 0)); transition: opacity .4s;
+}
+.anim.moving .prog-orb { opacity: 1; }
 @media (min-width: 760px) {
-  .prog-list li { grid-template-columns: 11rem 1fr; }
-  .prog-time { padding-right: 32px; font-size: 1.25rem; }
-  .prog-what { padding: 0 0 38px 34px; }
-  .prog-what h4 { font-size: 1.6rem; }
+  .prog-list { --gap: 110px; }
+  .prog-row { min-height: 168px; }
+  .prog-art { width: 138px; height: 120px; }
+  .prog-node::before { inset: 0 14px; }
+  .prog-what h4 { font-size: 1.62rem; }
+  .prog-what p { font-size: 1.03rem; }
+  .prog-what .prog-time { font-size: .94rem; }
 }
 #love-story { background: var(--wc-wash), #f9ebe7; }
 
