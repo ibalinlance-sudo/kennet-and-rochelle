@@ -237,8 +237,18 @@ export default function Dashboard({ initial, connected, invitesSource, sheetUrl,
                     onChange={(v) => up((d) => { d[k].images = v; })} hint="Landscape photos work best. They wipe in one after another." />
                 </Card>
               ))}
-              <Card title="Day schedule">
-                <ObjectList label="Timeline" items={c.schedule} onChange={(v) => up((d) => { d.schedule = v; })} addLabel="Add moment"
+              <Card title="Program Flow">
+                <p className="db-hint">The timeline of the day, in its own section after Ceremony &amp; Reception. It hides itself while it has no moments.</p>
+                <Grid>
+                  <Text label="Small heading" value={c.program.eyebrow} onChange={(v) => up((d) => { d.program.eyebrow = v; })} />
+                  <Text label="Title" value={c.program.title} onChange={(v) => up((d) => { d.program.title = v; })} />
+                  <Text label="Timeline label" value={c.program.label} onChange={(v) => up((d) => { d.program.label = v; })} />
+                  <Text label="Subtitle" value={c.program.subtitle} onChange={(v) => up((d) => { d.program.subtitle = v; })} />
+                </Grid>
+                <Area label="Intro" rows={2} value={c.program.intro} onChange={(v) => up((d) => { d.program.intro = v; })} />
+                <span className="db-label">Banner photo</span>
+                <SlotEditor c={c} slot="program" up={up} connected={connected} />
+                <ObjectList label="Moments" items={c.program.items} onChange={(v) => up((d) => { d.program.items = v; })} addLabel="Add moment"
                   make={() => ({ time: "", label: "", place: "", note: "" })} titleOf={(it) => it.label} subOf={(it) => it.time}
                   fields={[{ key: "time", label: "Time" }, { key: "label", label: "Moment" }, { key: "place", label: "Location", wide: true }, { key: "note", label: "Note (optional)", wide: true }]} />
               </Card>
@@ -356,8 +366,17 @@ export default function Dashboard({ initial, connected, invitesSource, sheetUrl,
 
           {tab === "messages" && (
             <Section id="messages" title="Messages">
-              <Card title="Invitation">
-                <Area label="“With grateful hearts” message" value={c.invitation} onChange={(v) => up((d) => { d.invitation = v; })} />
+              <Card title="Welcome">
+                <p className="db-hint">The letter right below the hero. Your names and the date under it come from the couple&apos;s details; to move or hide the section, use Page Layout.</p>
+                <Text label="Title" value={c.invitationTitle} onChange={(v) => up((d) => { d.invitationTitle = v; })} />
+                <Area label="Message" rows={12} value={c.invitation} onChange={(v) => up((d) => { d.invitation = v; })} hint="Leave a blank line between paragraphs." />
+                <Text label="Sign-off" value={c.invitationSignoff} onChange={(v) => up((d) => { d.invitationSignoff = v; })} />
+                <Grid>
+                  <Text label="Bible verse" value={c.invitationVerse} onChange={(v) => up((d) => { d.invitationVerse = v; })} hint="At the bottom of the letter. Leave empty for none." />
+                  <Text label="Verse reference" value={c.invitationVerseRef} onChange={(v) => up((d) => { d.invitationVerseRef = v; })} />
+                </Grid>
+                <PhotoGrid label="Background photos" items={defaultWedding.photos.welcome.map((x, i) => c.photos.welcome?.[i] || x)} enabled={connected} fixed onChange={(v) => up((d) => { d.photos.welcome = v; })}
+                  hint="The 22 photos around the Welcome letter (phones show ten of them). Use ⟳ to replace one. Prints 3, 6, 8, 10, 13, 15, 17 and 20 are landscape; the rest are portrait." />
               </Card>
               <Card title="Thank you">
                 <Grid>

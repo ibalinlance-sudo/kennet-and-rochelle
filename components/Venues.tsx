@@ -3,7 +3,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import qrcode from "qrcode-generator";
 import { useWedding, usePhotoSlot } from "./WeddingProvider";
-import Timeline from "./Timeline";
 import SectionDeco from "./SectionDeco";
 
 const SLIDE_MS = 5000;
@@ -127,15 +126,6 @@ export default function Venues() {
         <div className={`venues ${venues.length === 1 ? "venues-one" : ""}`}>
           {venues.map((v, i) => <Venue key={v.label} v={v} i={i} />)}
         </div>
-
-        {wedding.schedule.length > 0 && (
-          <div className="schedule">
-            <header className="sec-head reveal">
-              <p className="eyebrow">Order of the Day</p>
-            </header>
-            <Timeline items={wedding.schedule} />
-          </div>
-        )}
       </div>
     </section>
   );

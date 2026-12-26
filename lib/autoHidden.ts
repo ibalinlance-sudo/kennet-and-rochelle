@@ -8,6 +8,7 @@ export function autoHiddenSections(w: Wedding): Record<string, string> {
   const out: Record<string, string> = {};
   if (!youtubeId(w.video?.url)) out.video = "Not on the site — add a YouTube link in Photos & Video";
   if (!(w.playlist?.songs ?? []).some((s) => youtubeId(s.url))) out.playlist = "Not on the site — add a song in Music";
+  if (!w.program?.items?.length) out.program = "Not on the site — add a moment in Ceremony & Reception";
   if (!w.loveStory?.chapters?.length) out.story = "Not on the site — add a chapter in Love Story";
   if (!Object.values(siteEntourage(w.invites ?? [], w.customRoles)).some((l) => l.length)) out.entourage = "Not on the site — appears once someone with a role is Approved";
   if (!(w.accommodation?.hotels ?? []).some((h) => !h.hidden && h.name)) out.stay = "Not on the site — add a hotel in Where to Stay";

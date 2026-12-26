@@ -6,6 +6,7 @@ import SaveTheDate from "@/components/SaveTheDate";
 import SaveTheDateVideo from "@/components/SaveTheDateVideo";
 import LoveStory from "@/components/LoveStory";
 import Venues from "@/components/Venues";
+import ProgramFlow from "@/components/ProgramFlow";
 import DressCode from "@/components/DressCode";
 import WhereToStay from "@/components/WhereToStay";
 import Explore from "@/components/Explore";
@@ -40,11 +41,13 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
 
 // Each movable section; the order and visibility come from the dashboard (Layout tab).
 const BLOCKS: Record<SectionKey, () => React.ReactNode> = {
+  welcome: () => <Invitation />,
   letter: () => <PersonalLetter />,
   savedate: () => <SaveTheDate />,
   video: () => <SaveTheDateVideo />,
   story: () => <LoveStory />,
   venues: () => <Venues />,
+  program: () => <ProgramFlow />,
   stay: () => <WhereToStay />,
   explore: () => <Explore />,
   dresscode: () => <DressCode />,
@@ -53,7 +56,6 @@ const BLOCKS: Record<SectionKey, () => React.ReactNode> = {
   snap: () => <SnapShare />,
   moments: () => null, // rendered below with the photos the server found
   playlist: () => <Playlist />,
-  invitation: () => <Invitation />,
   rsvp: () => <Rsvp />,
   wishes: () => <Wishes />,
   reminders: () => <Reminders />,

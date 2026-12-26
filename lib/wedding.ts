@@ -86,8 +86,24 @@ export const defaultWedding = {
     verseRef: "Mark 10:9",
   },
 
-  // Order of the day (edit times in the dashboard; the list hides itself while it is empty)
-  schedule: [] as { time: string; label: string; place?: string; note?: string; icon?: string }[], // place = location; icon: picked from the label (lib/timeline.ts), or name one
+  // "Program Flow" (after Ceremony & Reception): the timeline of the day. The section hides itself while it has no moments.
+  program: {
+    eyebrow: "Program Flow",
+    title: "Join us as we tie the knot!",
+    label: "Timeline",
+    subtitle: "Our wedding day",
+    intro: "From the first arrival to the last farewell, here is how we will spend this day together.",
+    items: [
+      { time: "2:00 PM", label: "Assembly", place: "Notre Dame de Vie Chapel" },
+      { time: "2:30 PM", label: "Wedding Ceremony", place: "Notre Dame de Vie Chapel" },
+      { time: "3:30 PM", label: "Photo Op", place: "Notre Dame de Vie Chapel" },
+      { time: "4:00 PM", label: "Cocktails", place: "Brittany Palazzo" },
+      { time: "5:30 PM", label: "Start of the Program", place: "Brittany Palazzo – Byzantine 2" },
+      { time: "6:30 PM", label: "Fireworks", place: "Brittany Palazzo" },
+      { time: "7:00 PM", label: "Dinner", place: "Brittany Palazzo – Byzantine 2" },
+      { time: "9:00 PM", label: "End of Program", place: "Brittany Palazzo – Byzantine 2" },
+    ] as { time: string; label: string; place?: string; note?: string }[],
+  },
 
   // Where to Stay: recommended hotels for out-of-town guests (the section hides itself when the list is empty)
   accommodation: {
@@ -217,7 +233,8 @@ export const defaultWedding = {
   // Shown under the Entourage, each person with their part (not personal invites: some also have a role above).
   crew: [] as CrewGroup[],
 
-  // "With Grateful Hearts": Bible verse, then the welcome message (blank line = new paragraph)
+  // Welcome section (below the hero): title, welcome message (blank line = new paragraph), sign-off and closing Bible verse
+  invitationTitle: "Welcome",
   invitationVerse: "“A cord of three strands is not quickly broken.”",
   invitationVerseRef: "Ecclesiastes 4:12",
   invitation:
@@ -351,7 +368,7 @@ export const defaultWedding = {
     bouquet: "/decoration/left-bottom.webp", // transparent image over an envelope corner; "" = none (see BOUQUETS in lib/opening.ts)
     bouquetSide: "left" as "left" | "right",
     seal: "/monogram/seal.webp", // wax seal picture (cracks in two on opening); "" = the drawn seal in the envelope colours
-    liner: "/decoration/backgroundimage.webp", // picture inside the envelope and its flap; "" = the drawn striped peony liner
+    liner: "/images/details/image.png", // picture inside the envelope and its flap; "" = the drawn striped peony liner
     dust: true, // floating golden specks
     colors: {} as Record<string, string>, // envelope / liner / seal colours, see lib/opening.ts ({} = original)
   },
@@ -365,6 +382,7 @@ export const defaultWedding = {
       ceremony: { d: "/images/details/ceremony.png" },
       reception: { d: "/images/details/reception.png" },
       stay: { m: "/images/portrait/couples%20(3).webp", d: "/images/landscape/couples%20(65).webp" },
+      program: { m: "/images/portrait/couples%20(20).webp", d: "/images/landscape/couples%20(74).webp" },
       dresscode: { m: "/images/portrait/couples%20(24).webp", d: "/images/landscape/couples%20(58).webp" },
       entourage: { m: "/images/portrait/couples%20(31).webp", d: "/images/landscape/couples%20(40).webp" },
       rsvp: { m: "/images/portrait/couples%20(25).webp", d: "/images/landscape/couples%20(63).webp" },
@@ -399,9 +417,14 @@ export const defaultWedding = {
     ] as { m?: string; d?: string }[],
     // opening-screen collage: exactly 12 prints (positions are fixed in CSS .c1 … .c12)
     collage: [3, 4, 6, 7, 13, 14, 16, 18, 19, 21, 23, 27].map((n) => `/images/portrait/couples%20(${n}).webp`) as string[],
+    // Welcome section background: 22 prints, in the order of WELCOME_COLUMNS (small copies made from portrait/ and landscape/)
+    welcome: ["p5", "p24", "l60", "p29", "p20", "l73", "p28", "l38", "p31", "l70", "p15", "p25", "l51", "p9", "l68", "p32", "l76", "p26", "p12", "l62", "p30", "p17"]
+      .map((n) => `/images/welcome/${n}.webp`) as string[],
   },
 };
 
+/** The Welcome background's four columns (outer left, inner left, inner right, outer right): p = portrait print, l = landscape. */
+export const WELCOME_COLUMNS = ["pplpp", "lplplp", "plplpl", "pplpp"] as const;
 export type PhotoSlot = { m?: string; d?: string };
 /** A recommended place to stay (Where to Stay section). credit/creditUrl: photo attribution, shown on the card. */
 export type Hotel = { name: string; address: string; mapUrl: string; note?: string; images: string[]; credit?: string; creditUrl?: string; hidden?: boolean };
@@ -427,6 +450,7 @@ export const photoSlotInfo = {
   ceremony: "Ceremony venue",
   reception: "Reception venue",
   stay: "Where to Stay banner",
+  program: "Program Flow banner",
   dresscode: "Dress Code banner",
   entourage: "Entourage banner",
   rsvp: "RSVP background",

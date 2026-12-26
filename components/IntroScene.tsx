@@ -7,7 +7,7 @@ import CoupleName from "./CoupleName";
 import SealBurst from "./SealBurst";
 import EnvButterflies from "./EnvButterflies";
 import { defaultWedding } from "@/lib/wedding";
-import { BOUQUETS, bouquetSrc, openingPalette, type OpeningPalette } from "@/lib/opening";
+import { BOUQUETS, bouquetSrc, linerSrc, openingPalette, type OpeningPalette } from "@/lib/opening";
 
 // closed → opening (seal + flap) → rising (card drawn out) → ready (card stays in the envelope, photos fan out,
 // "View Invitation" button) → leaving → open
@@ -36,6 +36,21 @@ const collage: { kind: "pola" | "print"; tape?: "l" | "r" }[] = [
   { kind: "pola" }, { kind: "print" }, { kind: "pola" },
 ];
 
+/** The scattered prints behind the envelope. */
+function Collage({ captions }: { captions?: string[] }) {
+  const wedding = useWedding();
+  return (
+    <div className="collage" aria-hidden>
+      {collage.map((c, i) => (
+        <figure key={i} className={`cl ${c.kind} c${i + 1}`} style={{ animationDelay: `${0.05 + i * 0.07}s` }}>
+          <img src={wedding.photos.collage[i] ?? `/images/c${i + 1}.webp`} alt="" decoding="async" />
+          {c.kind === "pola" && captions?.[i] && <figcaption>{captions[i]}</figcaption>}
+          {c.tape && <span className={`tape tape-${c.tape}`} />}
+        </figure>
+      ))}
+    </div>
+  );
+}
 
 export default function IntroScene({ stage, onOpen, onView }: { stage: Stage; guest?: string; onOpen: () => void; onView: () => void }) {
   const wedding = useWedding();
@@ -43,6 +58,7 @@ export default function IntroScene({ stage, onOpen, onView }: { stage: Stage; gu
   const slots = wedding.photos.slots;
   const o = { ...defaultWedding.opening, ...wedding.opening };
   o.bouquet = bouquetSrc(o.bouquet, defaultWedding.opening.bouquet);
+  o.liner = linerSrc(o.liner, defaultWedding.opening.liner);
   const pal = useMemo(() => openingPalette(o.colors), [o.colors]);
   const cardPhoto = slots.card.d ?? slots.card.m;
   const sidePhotos = ([["l", slots.envLeft], ["r", slots.envRight], ["c", slots.envCenter]] as const)
@@ -150,15 +166,7 @@ export default function IntroScene({ stage, onOpen, onView }: { stage: Stage; gu
       <div className="intro-bg" />
 
       {/* photo collage on the "table" */}
-      <div className="collage" aria-hidden>
-        {collage.map((c, i) => (
-          <figure key={i} className={`cl ${c.kind} c${i + 1}`} style={{ animationDelay: `${0.05 + i * 0.07}s` }}>
-            <img src={wedding.photos.collage[i] ?? `/images/c${i + 1}.webp`} alt="" decoding="async" />
-            {c.kind === "pola" && o.captions?.[i] && <figcaption>{o.captions[i]}</figcaption>}
-            {c.tape && <span className={`tape tape-${c.tape}`} />}
-          </figure>
-        ))}
-      </div>
+      <Collage captions={o.captions} />
 
       <div className="intro-shade" />
       <div className="intro-linen" />
@@ -261,7 +269,7 @@ export default function IntroScene({ stage, onOpen, onView }: { stage: Stage; gu
           </span>
         </button>
 
-        {o.hint && <p className="intro-hint"><span className="hint-dot" /> {o.hint}</p>}
+        {o.hint && <p className="intro-hint">{o.hint}</p>}
       </div>
 
       {/* the surprise: light, sparks and petals burst from the seal when it is tapped */}

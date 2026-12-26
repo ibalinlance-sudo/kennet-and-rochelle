@@ -21,6 +21,8 @@ export const BOUQUETS: [src: string, name: string, tall: boolean][] = [
  *  hold mean "the default" now, so the envelope never shows a missing picture. */
 const RETIRED = new Set(["/decoration/corner-deco.webp", "/decoration/bottom-left-deco.webp", "/decoration/left-corner.webp", "/decoration/peony-corner.webp", "/decoration/orchid-calla.webp", "/decoration/peony-bouquet.webp", "/decoration/bottomleft.webp", "/decoration/rose-corner.webp"]);
 export const bouquetSrc = (v: string | undefined, def: string) => (v && RETIRED.has(v) ? def : v ?? def);
+/** The picture inside the envelope. A dashboard save may still hold the earlier picture; that means "the default" now. */
+export const linerSrc = (v: string | undefined, def: string) => (v === "/decoration/backgroundimage.webp" ? def : v ?? def);
 
 /** Blend a #rrggbb colour toward white (t > 0) or black (t < 0). */
 export function tint(hex: string, t: number): string {

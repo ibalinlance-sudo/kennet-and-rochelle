@@ -1,12 +1,14 @@
 // The movable sections of the page, in their default order. The hero always comes first and the footer last.
 // `anchor` is the section's id on the page; `edit` is the dashboard tab that edits its content; `menu` is its label in the site menu / footer (omit to keep it out of the menu).
 export const SECTIONS = [
+  { key: "welcome", label: "Welcome message", note: "Letter to family and friends — edit in Messages", anchor: "welcome", menu: "Welcome", edit: "messages" },
   { key: "letter", label: "Personal letter", note: "Only shown on personal invite links", anchor: "letter", edit: "invites" },
   { key: "savedate", label: "Save the Date", anchor: "save-the-date", menu: "Save the Date", edit: "couple" },
   { key: "video", label: "Save the Date video", note: "YouTube film — set the link in Photos & Video", anchor: "video", menu: "Our Film", edit: "photos" },
   { key: "playlist", label: "Wedding playlist", note: "Favourite songs (YouTube) — add them in Music", anchor: "playlist", menu: "Playlist", edit: "music" },
   { key: "story", label: "Love story", note: "Timeline of chapters — edit in Love Story", anchor: "love-story", menu: "Love Story", edit: "story" },
-  { key: "venues", label: "Ceremony & Reception", note: "With map QR codes and the day timeline", anchor: "details", menu: "Ceremony & Reception", edit: "venues" },
+  { key: "venues", label: "Ceremony & Reception", note: "With map QR codes", anchor: "details", menu: "Ceremony & Reception", edit: "venues" },
+  { key: "program", label: "Program Flow", note: "Timeline of the day — edit in Ceremony & Reception", anchor: "program", menu: "Program Flow", edit: "venues" },
   { key: "stay", label: "Where to Stay", note: "Recommended hotels — edit in Where to Stay", anchor: "where-to-stay", menu: "Where to Stay", edit: "stay" },
   { key: "explore", label: "Explore (places to visit)", note: "Sights near the venues — edit in Where to Stay", anchor: "explore", menu: "Explore", edit: "stay" },
   { key: "dresscode", label: "Dress Code", anchor: "dress-code", menu: "Dress Code", edit: "dress" },
@@ -14,7 +16,6 @@ export const SECTIONS = [
   { key: "gallery", label: "Gallery & hashtag", anchor: "gallery", menu: "Gallery", edit: "photos" },
   { key: "snap", label: "Snap & Share", note: "Page QR code, share buttons and guest photo uploads", anchor: "snap-share", menu: "Snap & Share", edit: "snap" },
   { key: "moments", label: "Shared moments", note: "Appears once guests upload photos — manage them in Snap & Share", anchor: "shared-moments", menu: "Shared Moments", edit: "snap" },
-  { key: "invitation", label: "“With grateful hearts” invitation", anchor: "invitation", edit: "messages" },
   { key: "rsvp", label: "RSVP", anchor: "rsvp", menu: "RSVP", edit: "responses" },
   { key: "wishes", label: "Wishes wall", note: "Hidden automatically until there are messages", anchor: "wishes", edit: "responses" },
   { key: "reminders", label: "FAQs", anchor: "reminders", menu: "FAQs", edit: "rsvp" },
