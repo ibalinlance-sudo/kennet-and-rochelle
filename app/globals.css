@@ -1127,50 +1127,72 @@ h1, h2, h3, h4, p { margin: 0; }
 .ent-hero .bg-photo { -webkit-mask: linear-gradient(180deg, #000 45%, transparent 94%); mask: linear-gradient(180deg, #000 45%, transparent 94%); }
 .ent-hero .shade { inset: 0 0 -2px; background: linear-gradient(180deg, rgba(105, 52, 60, .25) 0%, rgba(105, 52, 60, 0) 35%, rgba(131, 64, 75, .55) 62%, rgba(131, 64, 75, .9) 80%, var(--brown) 92%); }
 .entourage { padding-top: 0; margin-top: -120px; position: relative; z-index: 2; }
-.ent-wrap { max-width: 880px; }
+/* the arched card, like a printed programme: cream paper with a fine double rose line inside */
+.ent-card {
+  position: relative; width: min(100%, 680px); margin: 0 auto; text-align: center;
+  padding: clamp(70px, 17vw, 128px) clamp(18px, 5vw, 56px) clamp(48px, 9vw, 76px);
+  border-radius: 999px 999px 6px 6px; background: linear-gradient(180deg, #fffdfb, #fdf4f1);
+  box-shadow: 0 26px 60px -18px rgba(60, 24, 31, .55);
+}
+.ent-card::before {
+  content: ""; position: absolute; inset: clamp(8px, 1.8vw, 14px); pointer-events: none;
+  border: 1px solid rgba(178, 111, 125, .5); border-radius: 999px 999px 2px 2px;
+  box-shadow: inset 0 0 0 3px #fffdfb, inset 0 0 0 4px rgba(185, 166, 214, .3);
+}
+@media (max-width: 640px) { .entourage { padding-left: 10px; padding-right: 10px; } }
 
-/* heading: script title with the families' names in small capitals */
-.ent-head { text-align: center; margin-bottom: clamp(30px, 5vw, 44px); }
-.ent-heading { font-family: var(--font-script); font-weight: 400; font-size: clamp(2.8rem, 11vw, 4.2rem); line-height: 1.1; color: #f8f1f1; text-shadow: 0 4px 24px rgba(0, 0, 0, .35); }
-.ent-families { margin-top: 2px; font-family: var(--font-display); font-weight: 600; font-size: clamp(.78rem, 2.6vw, .95rem); letter-spacing: .14em; text-transform: uppercase; color: var(--cream); }
+.ent-heading { font-family: var(--font-script); font-weight: 400; font-size: clamp(2.3rem, 10vw, 3.7rem); line-height: 1.1; color: var(--olive-dark); }
+.ent-families { margin-top: 4px; font-family: var(--font-display); font-size: clamp(.74rem, 2.5vw, .9rem); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
 
-/* rows */
-.ent-row { margin-top: clamp(26px, 4.6vw, 40px); }
-.ent-role { font-family: var(--font-display); font-weight: 600; font-size: clamp(.74rem, 2.7vw, 1rem); line-height: 1.3; letter-spacing: .06em; text-transform: uppercase; color: #fff; margin-bottom: clamp(8px, 1.6vw, 12px); }
+/* a fading rule with a dot in the middle, between the parts */
+.ent-rule {
+  width: min(84%, 400px); height: 5px; margin: clamp(24px, 4.6vw, 34px) auto 0;
+  background: radial-gradient(circle, #b26f7d 2px, transparent 2.6px), linear-gradient(90deg, transparent, rgba(201, 140, 150, .75), transparent) center / 100% 1px no-repeat;
+}
+
+/* each row meets at the centre: left side right-aligned, right side left-aligned */
+.ent-row { --mid: clamp(14px, 3.4vw, 28px); margin-top: clamp(20px, 4vw, 30px); }
+.ent-role { font-family: var(--font-display); font-weight: 600; font-size: clamp(.7rem, 2.6vw, .92rem); line-height: 1.35; letter-spacing: .08em; text-transform: uppercase; color: var(--brown); }
+@media (max-width: 640px) { .ent-role { font-size: clamp(.64rem, 2.6vw, .8rem); letter-spacing: .03em; } }
+.ent-role::after { content: ""; display: block; width: 44px; height: 1px; margin: 6px auto clamp(8px, 1.8vw, 12px); background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+.is-left > .ent-role::after { margin-right: 0; background: linear-gradient(90deg, transparent, var(--gold)); }
+.is-right > .ent-role::after { margin-left: 0; background: linear-gradient(90deg, var(--gold), transparent); }
 .ent-names { list-style: none; margin: 0; padding: 0; }
-.ent-part { display: block; margin-top: -2px; margin-bottom: 6px; font-family: var(--font-body); font-style: italic; font-size: .78em; letter-spacing: .02em; color: var(--gold-soft); opacity: .9; }
 .ent-names li {
-  font-family: var(--font-body); font-size: clamp(.8rem, 2.9vw, 1.02rem); line-height: 1.55; color: rgba(248, 241, 241, .9);
+  padding: clamp(2px, .6vw, 4px) 0; font-family: var(--font-body); font-size: clamp(.86rem, 3.1vw, 1.08rem); line-height: 1.35; color: var(--ink); text-wrap: balance;
   opacity: 0; transform: translateY(6px); transition: opacity .8s var(--ease), transform .8s var(--ease);
   transition-delay: calc(.15s + var(--i, 0) * .05s);
 }
 .ent-row.in .ent-names li { opacity: 1; transform: none; }
-.ent-col { min-width: 0; }
+.ent-part { display: block; font-style: italic; font-size: .84em; color: var(--ink-soft); }
+.ent-pair, .ent-couples li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--mid); }
+.ent-couples li.is-solo { display: block; }
+.ent-card .is-left { text-align: right; }
+.ent-card .is-right { text-align: left; }
+/* facing roles share one grid, so a name that wraps never pushes the two sides out of line */
+.ent-pair .ent-col, .ent-pair .ent-names { display: contents; }
+.ent-pair .ent-role { grid-row: 1; align-self: end; }
+.ent-pair .ent-names li { grid-row: calc(var(--i) + 2); }
+.ent-pair .is-left > *, .ent-pair .is-left li { grid-column: 1; }
+.ent-pair .is-right > *, .ent-pair .is-right li { grid-column: 2; }
+.ent-couple p { font-family: var(--font-display); font-size: clamp(.98rem, 3.8vw, 1.35rem); line-height: 1.3; color: var(--brown); text-wrap: balance; }
+.ent-couple small { display: block; margin-top: 2px; font-family: var(--font-body); font-style: italic; font-size: .8em; color: var(--ink-soft); }
+.ent-couple .is-left, .ent-couple .is-right { align-self: start; }
 
-/* facing pairs and the sponsor split: left column right-aligned, right column left-aligned, meeting at the centre */
-.ent-pair, .ent-split-cols { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(14px, 3vw, 28px); }
-.ent-col.is-left { text-align: right; }
-.ent-col.is-right { text-align: left; }
-.ent-split { text-align: center; }
-/* Principal Sponsors: one row per couple, Ninong right-aligned on the left, Ninang left-aligned on the right */
-.ent-couples li { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(14px, 3vw, 28px); }
-.ent-couples li + li { margin-top: clamp(2px, .6vw, 5px); }
-.ent-couples .is-left { text-align: right; }
-.ent-couples .is-right { text-align: left; }
+/* butterflies resting on the card's edge: each flutters down to its place the first time it is seen */
+.ent-flies { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.ent-arch { position: absolute; inset: 0 0 auto; aspect-ratio: 2 / 1; }
+.ent-fly { position: absolute; width: 0; height: 0; scale: 1.2; }
+@media (min-width: 760px) { .ent-fly { scale: 1.75; } }
+.ent-fly.reveal { opacity: 1; transform: none; }
+.ent-fly-in { position: absolute; opacity: 0; transform: translate(-60px, -70px) rotate(-50deg); transition: opacity .8s ease, transform 2.2s var(--ease); transition-delay: inherit; }
+.from-right .ent-fly-in { transform: translate(60px, -70px) rotate(50deg); }
+.ent-fly.in .ent-fly-in { opacity: 1; transform: none; }
 
-/* trios: three centred columns; on phones two per row, the odd one centred underneath */
-.ent-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px clamp(12px, 3vw, 28px); text-align: center; }
-.ent-trio.ent-n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 600px; margin-left: auto; margin-right: auto; }
-.ent-single { text-align: center; }
-
-@media (max-width: 640px) {
-  .ent-trio { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ent-trio > .ent-col:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .ent-role { letter-spacing: .04em; }
-  .ent-names li { line-height: 1.5; }
+@media (prefers-reduced-motion: reduce) {
+  .ent-names li, .ent-fly-in, .from-right .ent-fly-in { opacity: 1; transform: none; transition: none; }
+  .ent-fly .bf-wing { animation: none; }
 }
-
-@media (prefers-reduced-motion: reduce) { .ent-names li { opacity: 1; transform: none; transition: none; } }
 
 /* ─── Gallery ─── */
 .gal-tag { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: -8px auto clamp(28px, 5vw, 44px); text-align: center; }

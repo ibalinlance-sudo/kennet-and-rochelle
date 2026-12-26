@@ -33,7 +33,7 @@ const MAX = 18; // never more than this many on the site
 // section id → [chance of a visit, fewest, most] — rolled once, the first time the section comes into view
 const VISITS: Record<string, [number, number, number]> = {
   "save-the-date": [0.8, 1, 2], "love-story": [0.85, 1, 3], details: [0.75, 1, 2], program: [0.75, 1, 2], "dress-code": [0.8, 1, 2],
-  gallery: [0.7, 1, 2], welcome: [0.6, 1, 1], rsvp: [0.6, 1, 2], reminders: [0.6, 1, 2], thanks: [0.9, 2, 3],
+  entourage: [0.85, 1, 2], gallery: [0.7, 1, 2], welcome: [0.6, 1, 1], rsvp: [0.6, 1, 2], reminders: [0.6, 1, 2], thanks: [0.9, 2, 3],
 };
 const HERO_BURST = 1; // released from the bottom of the hero on the first scroll down it
 const HERO_MAX = 3; // at most this many land on the hero at a time (the rest settle elsewhere or keep to the sides)
