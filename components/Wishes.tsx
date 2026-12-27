@@ -12,7 +12,7 @@ const FLY_MS = 480;   // outgoing card flying off the stack
 // Time on screen: 7 s minimum, plus reading time (~3.5 words/s), capped at 16 s.
 const durationFor = (m: string) => Math.min(16000, Math.max(7000, 2000 + m.split(/\s+/).length * 290));
 
-const initials = (name: string) => name.replace(/[^A-Za-z\s]/g, "").split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join("") || "♡";
+const initials = (name: string) => name.replace(/[^A-Za-z\s]/g, "").split(/\s+/).filter(Boolean).filter((_, i, a) => i === 0 || i === a.length - 1).map((w) => w[0].toUpperCase()).join("") || "♡";
 const excerpt = (m: string, n = 90) => (m.length > n ? m.slice(0, m.lastIndexOf(" ", n) > 30 ? m.lastIndexOf(" ", n) : n) + "…" : m);
 const shuffle = <T,>(a: T[]) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 
@@ -220,7 +220,7 @@ function CardBody({ w }: { w: Wish }) {
       <FitText text={w.message} />
       <figcaption className="ws-who">
         <span className="ws-avatar">{initials(w.name)}</span>
-        <span>{w.name}</span>
+        <span className="ws-name">{w.name}</span>
       </figcaption>
     </>
   );

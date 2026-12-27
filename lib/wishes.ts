@@ -7,7 +7,7 @@ export type Wish = { id: string; name: string; message: string };
 
 type Row = { submittedAt: string; name: string; message: string; attending?: string; guests?: number };
 
-// RSVP rows are read with the admin secret on the server; only first name + initial and the message leave it.
+// RSVP rows are read with the admin secret on the server; only the name (surname as an initial) and the message leave it.
 export const loadRows = unstable_cache(
   async (): Promise<Row[]> => {
     const res = await scriptPost("rsvps");
@@ -17,10 +17,18 @@ export const loadRows = unstable_cache(
   { revalidate: 60, tags: [WISHES_TAG] }
 );
 
-const shortName = (full: string) => {
-  const parts = String(full || "").trim().split(/\s+/).filter(Boolean);
+const SUFFIX = /^(jr|sr|ii|iii|iv)\.?$/i;
+const PARTICLE = /^(de|del|dela|delos|la|las|los|san|santa|sta\.?|van|von)$/i;
+
+/** Titles and given names in full, surname as an initial: "Mr. Lance Valle" -> "Mr. Lance V", "Ana Dela Cruz" -> "Ana D". */
+const publicName = (name: string) => {
+  const parts = String(name || "").trim().split(/\s+/).filter(Boolean);
+  while (parts.length > 2 && SUFFIX.test(parts[parts.length - 1])) parts.pop();
   if (!parts.length) return "A guest";
-  return parts.length > 1 ? `${parts[0]} ${parts[parts.length - 1][0].toUpperCase()}.` : parts[0];
+  if (parts.length === 1) return parts[0];
+  let start = parts.length - 1;
+  while (start > 1 && PARTICLE.test(parts[start - 1])) start--;
+  return `${parts.slice(0, start).join(" ")} ${[...parts[start]][0].toUpperCase()}`;
 };
 
 export async function getWishes(): Promise<Wish[]> {
@@ -34,7 +42,7 @@ export async function getWishes(): Promise<Wish[]> {
       .filter((r) => String(r.message || "").trim() && !hidden.has(String(r.submittedAt)))
       .reverse()
       .slice(0, 80)
-      .map((r) => ({ id: String(r.submittedAt), name: shortName(r.name), message: String(r.message).trim().slice(0, 500) }));
+      .map((r) => ({ id: String(r.submittedAt), name: publicName(r.name), message: String(r.message).trim().slice(0, 500) }));
   } catch (e) {
     console.error("Could not load wishes", e);
     return [];

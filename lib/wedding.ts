@@ -26,10 +26,10 @@ export const defaultWedding = {
   meta: {
     title: "Kenneth & Rochelle · April 28, 2027 · Wedding Invitation",
     description: "Together with their families, Kenneth & Rochelle joyfully invite you to celebrate their wedding on Wednesday, April 28, 2027 — ceremony at 2:00 PM at Notre Dame De Vie Chapel, with the reception to follow at Brittany Palazzo, Villar City, Daang Reyna, Muntinlupa. Open your invitation and kindly RSVP by February 28, 2027.",
-    // link preview shown in Messenger, Viber, WhatsApp, iMessage… (og/LinkPreview.png)
-    image: "/og/LinkPreview.png",
-    imageWidth: 1732, // the real size of the picture above, sent with the preview so apps can lay it out before loading it
-    imageHeight: 908,
+    // link preview shown in Messenger, Viber, WhatsApp, iMessage… (made from og/LinkPreview.png; kept under 300 KB, or WhatsApp may skip it)
+    image: "/og/kenneth-rochelle-preview.jpg",
+    imageWidth: 1200, // the real size of the picture above, sent with the preview so apps can lay it out before loading it
+    imageHeight: 630,
   },
 
   // Background music (loops after the envelope opens)
